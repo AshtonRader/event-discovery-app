@@ -1,0 +1,18 @@
+.event-image {
+    height: 180px;
+    object-fit: cover;
+}
+
+.seat-map-image {
+    max-width: 200px;
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+    color: #adb5bd;
+    border-color: #adb5bd;
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary:hover {
+    color: #212529;
+    background-color: #adb5bd;
+}

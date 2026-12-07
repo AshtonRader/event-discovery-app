@@ -1,0 +1,9 @@
+asgiref
+certifi
+charset-normalizer
+Django
+idna
+requests
+sqlparse
+tzdata
+urllib3

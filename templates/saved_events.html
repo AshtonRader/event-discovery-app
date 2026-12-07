@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="bg-dark text-white text-center py-4">
+    <div class="d-flex justify-content-between align-items-center px-4 mb-3">
+        <a href="{% url 'home' %}" class="btn btn-outline-light">
+            Back to Search
+        </a>
+
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="darkModeSwitch">
+            <label class="form-check-label" for="darkModeSwitch">
+                Dark Mode
+            </label>
+        </div>
+    </div>
+
+    <h1 class="display-4">Saved Events</h1>
+</div>
+
+<div class="row justify-content-center mx-0 py-4">
+    <div class="col-11 col-lg-9">
+
+        {% if events %}
+        <h4 class="text-body-secondary mb-3">{{ events|length }} saved events</h4>
+
+        {% for event in events %}
+        <div class="card mb-3 shadow-sm">
+
+            <div class="row g-0 align-items-center">
+
+                <div class="col-md-4">
+
+                    {% if event.image %}
+
+                    <img src="{{ event.image }}" alt="{{ event.name }}"
+                         class="img-fluid rounded-start w-100 event-image">
+
+                    {% endif %}
+
+                </div>
+
+                <div class="col-7 col-md-5">
+                    <div class="card-body p-2 p-md-3">
+                        <h5 class="card-title mb-3">{{ event.name }}</h5>
+
+                        <p class="card-text mb-1">
+                            <i class="bi bi-geo-alt-fill me-1"></i>
+                            {{ event.venue }} - {{ event.city }}
+                        </p>
+
+                        <p class="card-text small text-muted mb-0">
+                            {{ event.address }}
+                        </p>
+
+                        <p class="card-text small text-muted">
+                            {{ event.city }}, {{ event.state }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-5 col-md-3 text-end p-2">
+                    <p class="fw-bold text-primary-emphasis mb-1">
+                        {{ event.date|date:"D M d Y" }}
+                    </p>
+
+                    <p class="text-primary-emphasis mb-2">
+                        {{ event.time }}
+                    </p>
+
+                    {% if event.url %}
+
+                    <a href="{{ event.url }}" class="btn btn-outline-primary btn-sm"
+                       target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-ticket-perforated me-1"></i>
+                        Find tickets
+                    </a>
+
+                    {% endif %}
+
+                </div>
+            </div>
+
+            {% if event.seatmap %}
+
+            <details class="mx-3 mt-3 mb-3">
+                <summary class="btn btn-outline-secondary btn-sm w-100">
+                    View Seat Map
+                </summary>
+
+                <div class="text-center mt-3">
+                    <img src="{{ event.seatmap }}"
+                         class="img-fluid rounded seat-map-image"
+                         alt="Event seating chart">
+                </div>
+            </details>
+
+            {% else %}
+
+            <p class="text-muted small mx-3 mt-3">
+                No seat map available for this event.
+            </p>
+
+            {% endif %}
+
+            <div class="card-body border-top">
+
+                <form method="POST" action="{% url 'update_event' event.pk %}"
+                      id="update-{{ event.pk }}">
+                    {% csrf_token %}
+
+                    <label for="notes-{{ event.pk }}" class="form-label">
+                        <strong>Notes:</strong>
+                    </label>
+
+                    <textarea class="form-control mb-2"
+                              id="notes-{{ event.pk }}"
+                              name="notes"
+                              rows="2"
+                              placeholder="Add your notes...">{{ event.notes }}</textarea>
+                </form>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="submit" form="update-{{ event.pk }}"
+                            class="btn btn-outline-primary btn-sm">
+                        Update Notes
+                    </button>
+
+                    <form method="POST" action="{% url 'delete_event' event.pk %}"
+                          class="delete-event-form">
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash me-1"></i>
+                            Remove Event
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+        {% else %}
+        <p class="text-center">You have not saved any events yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
